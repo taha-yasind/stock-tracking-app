@@ -32,3 +32,5 @@ replay_pid*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+/AGENTS.md
