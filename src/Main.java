@@ -5,9 +5,163 @@ import java.util.Scanner;
 public class Main {
 
 
-    public static void main (String[]args) {
 
-        System.out.println("Stok Takip Uygulamasına Hoşgeldin.");
+    static void showWelcomeMessage (){
+        System.out.println("\n" +
+                "**************************************\n" +
+                "Stok Takip Uygulamasına Hoşgeldiniz.\n" +
+                "**************************************\n" );
+    }
+
+    static void showProductCount (int productCount){
+        System.out.println("Ürün sayısı : " + productCount);
+    }
+
+    static double calculateStockValue(int quantity, double price){
+        return quantity * price;
+    }
+
+    static void showProductNames (String[] names, int productCount){
+        for (int i = 0; i < productCount; i++){
+            System.out.println( (i+1) + ". Product: " + names[i]);
+        }
+    }
+
+    static void listProducts(String[] codes, String[] names, double[] prices, int[] quantities, int[] criticalStockLevel, int productCount){
+
+        for (int i = 0; i < productCount; i++) {    //şimdilik indeks 5e kdr
+            System.out.println(codes[i]+ " - "+ names[i] +" - "+ prices[i] + "TL"+ " - " + quantities[i] + " Adet" +
+                    " - "+ "Kritik: " + criticalStockLevel[i]);
+        }
+    }
+    static int addProduct(String[] codes, String[] names, double[] prices, int[] quantities,int[] criticalStockLevels, int productCount, Scanner scan){
+
+        if(productCount  >= names.length){
+            System.out.println("Ürün kapasitesi dolu.");
+            return productCount;
+        }
+
+        System.out.println("Ürünün kodunu giriniz: ");
+            codes[productCount] = scan.nextLine();
+
+        System.out.println("Ürünün adını giriniz: ");
+            names[productCount] = scan.nextLine();
+
+        System.out.println("Ürünün fiyatını giriniz: ");
+            prices[productCount] = scan.nextDouble();
+            scan.nextLine();
+        System.out.println("Ürünün stok adedini giriniz: ");
+            quantities[productCount] = scan.nextInt();
+            scan.nextLine();
+        System.out.println("Ürünün kritik stok seviyesini giriniz: ");
+            criticalStockLevels[productCount] = scan.nextInt();
+            scan.nextLine();
+
+
+        productCount++;
+        return productCount;
+    }
+
+    static int findProductIndex(String[] codes, String productCode, int productCount){
+        for(int i = 0; i<productCount; i++){
+            if(codes[i].equalsIgnoreCase(productCode)){
+                return i;
+
+            }
+        }
+
+        return -1;
+    }
+
+
+    static void stockIn(String[] codes, int productCount, Scanner scan, int[] quantities){
+
+        System.out.println("Stok girmek istediğiniz ürün kodunu giriniz: ");
+        String productCode = scan.nextLine();
+
+        int aranan = findProductIndex(codes, productCode, productCount);
+
+        if (aranan != -1) {
+            System.out.println("eklenecek miktarı giriniz.");
+            int eklenecek = scan.nextInt();
+            scan.nextLine();
+
+            if (eklenecek > 0) {
+                quantities[aranan] += eklenecek;
+            } else {
+                System.out.println("Sıfırdan büyük bir miktar giriniz.");
+            }
+        } else {
+            System.out.println("ürün bulunamadı.");
+        }
+    }
+
+
+
+
+
+
+    public static void main (String[]args) {
+    Scanner scan = new Scanner(System.in);
+
+        int productCount = 0;
+        final int MAX_PRODUCT_COUNT = 50;
+
+    String[] names = new String[MAX_PRODUCT_COUNT];
+    String[] codes = new String[MAX_PRODUCT_COUNT];
+    double[] prices = new double[MAX_PRODUCT_COUNT];
+    int[] quantities = new int[MAX_PRODUCT_COUNT];
+    int[] criticalStockLevel = new int[MAX_PRODUCT_COUNT];
+
+    codes[0] = "URN-001";
+    names[0] = "Tablet";
+    prices[0] = 8500.50;
+    quantities[0] = 15;
+    criticalStockLevel[0] = 5;
+    productCount++;
+
+
+    codes[1] = "URN-002";
+    names[1] = "Bilgisayar";
+    prices[1] = 25000.00;
+    quantities[1] = 8;
+    criticalStockLevel[1] = 3;
+    productCount++;
+
+    codes[productCount] = "URN-003";
+    names[productCount] = "Klavye";
+    prices[productCount] = 1250.75;
+    quantities[productCount] = 25;
+    criticalStockLevel[productCount] = 10;
+    productCount++;
+
+
+        stockIn(codes, productCount, scan, quantities);
+
+        productCount = addProduct(codes, names, prices, quantities, criticalStockLevel, productCount, scan);
+
+     //   listProducts(codes, names, prices, quantities, criticalStockLevel, productCount);
+
+     //   double tabletStokDegeri = calculateStockValue(quantities[0],prices[0]);
+     //   System.out.println("Tablet toplam stok değeri:" + tabletStokDegeri + "TL");
+
+        showProductNames(names, productCount);
+
+        System.out.println("aramak istediğiniz ürün kodunu giriniz (Örnek: URN-001): ");
+        String araacak = scan.nextLine();
+
+        int arananIndex = findProductIndex(codes, araacak, productCount);
+        if(arananIndex == -1){
+            System.out.println("Aradığınız ürün bulunamadı !");
+        }
+        else {
+        System.out.println("Aradığnız ürün: " + names[arananIndex]); }
+
+
+
+
+    showWelcomeMessage();
+    showProductCount(productCount);
 
     String code;
     String name;
@@ -17,16 +171,15 @@ public class Main {
     double totalStockValue;
     boolean isRunning = true;
 
-    Scanner scan = new Scanner(System.in);
-        System.out.println("**************************************.");
-        System.out.println("Stok Takip Uygulamasına Hoşgeldiniz.");
-        System.out.println("**************************************.");
+
 
         String menü = "1-Bilgileri Göster. \n" +
                 "2.Stok Girisi \n" +
                 "3.Stok Cıkısı \n" +
                 "4. Menuden Cık";
+
         int kullaniciTercihi ;
+
 
 
         System.out.print("Ürünün Adını giriniz: ");
@@ -43,6 +196,7 @@ public class Main {
 
         System.out.print("Ürünün kritik stok adetini giriniz: ");
         criticalLevel = scan.nextInt();
+
 
     while(isRunning) {
 
