@@ -96,6 +96,54 @@ public class Main {
         }
     }
 
+    static void stockOut(String[] codes, Scanner scan, int[] quantities,int[] criticalStockLevels, int productCount){
+
+        System.out.println("Stok çıkmak istediğiniz ürün kodunu giriniz: ");
+        String productCode = scan.nextLine();
+        int aranan = findProductIndex(codes,productCode,productCount);
+
+        if (aranan != -1) {
+            System.out.println("Azaltılacak miktarı giriniz: ");
+            int azaltacak = scan.nextInt();
+            scan.nextLine();
+            if (azaltacak > 0) {
+                if(quantities[aranan] < azaltacak){
+                    System.out.println("Çıkarılacak miktar stoktan fazla olamaz.");
+                }
+                else {
+                quantities[aranan] -= azaltacak;
+                    if(quantities[aranan] == 0 ){
+                        System.out.println("Stok Tükendi.");
+                    }
+                    else if(quantities[aranan] <= criticalStockLevels[aranan]){
+                        System.out.println("Ürün stoğu kritik seviyede. " + quantities[aranan]);
+                    }
+                }
+
+            }
+            else {
+                System.out.println("Geçerli bir değer giriniz.");
+            }
+        }
+        else {
+            System.out.println("Ürün bulunamadı.");
+        }
+    }
+
+    static void showMenu(){
+        System.out.println("========== STOK TAKİP SİSTEMİ ==========\n" +
+                "\n" +
+                "1- Ürün Ekle\n" +
+                "2- Ürünleri Listele\n" +
+                "3- Ürün Ara\n" +
+                "4- Stok Girişi\n" +
+                "5- Stok Çıkışı\n" +
+                "0- Çıkış\n" +
+                "\n" +
+                "=======================================\n" +
+                "Seçiminiz:");
+    }
+
 
 
 
@@ -104,8 +152,8 @@ public class Main {
     public static void main (String[]args) {
     Scanner scan = new Scanner(System.in);
 
-        int productCount = 0;
-        final int MAX_PRODUCT_COUNT = 50;
+    int productCount = 0;
+    final int MAX_PRODUCT_COUNT = 50;
 
     String[] names = new String[MAX_PRODUCT_COUNT];
     String[] codes = new String[MAX_PRODUCT_COUNT];
@@ -135,19 +183,22 @@ public class Main {
     criticalStockLevel[productCount] = 10;
     productCount++;
 
+        // listProducts(codes, names, prices, quantities, criticalStockLevel, productCount);
+        // stockIn(codes, productCount, scan, quantities);
+        // stockOut(codes, scan, quantities, criticalStockLevel, productCount);
+        // listProducts(codes, names, prices, quantities, criticalStockLevel, productCount);
 
-        stockIn(codes, productCount, scan, quantities);
+       // showProductNames(names, productCount);
 
-        productCount = addProduct(codes, names, prices, quantities, criticalStockLevel, productCount, scan);
+        // productCount = addProduct(codes, names, prices, quantities, criticalStockLevel, productCount, scan);
 
-     //   listProducts(codes, names, prices, quantities, criticalStockLevel, productCount);
 
-     //   double tabletStokDegeri = calculateStockValue(quantities[0],prices[0]);
-     //   System.out.println("Tablet toplam stok değeri:" + tabletStokDegeri + "TL");
+        // double tabletStokDegeri = calculateStockValue(quantities[0],prices[0]);
+        // System.out.println("Tablet toplam stok değeri:" + tabletStokDegeri + "TL");
 
-        showProductNames(names, productCount);
+        // showProductNames(names, productCount);
 
-        System.out.println("aramak istediğiniz ürün kodunu giriniz (Örnek: URN-001): ");
+      /*  System.out.println("aramak istediğiniz ürün kodunu giriniz (Örnek: URN-001): ");
         String araacak = scan.nextLine();
 
         int arananIndex = findProductIndex(codes, araacak, productCount);
@@ -157,12 +208,10 @@ public class Main {
         else {
         System.out.println("Aradığnız ürün: " + names[arananIndex]); }
 
+        */
 
 
-
-    showWelcomeMessage();
-    showProductCount(productCount);
-
+    /* Lab 2 - Tek ürünlü menü
     String code;
     String name;
     double price;
@@ -260,10 +309,14 @@ public class Main {
 
 
     }
+    */
+
+        showWelcomeMessage();
+        showProductCount(productCount);
+
+        // Lab 3 - Çoklu ürün menüsü
 
 
     }
-
-
 }
 
