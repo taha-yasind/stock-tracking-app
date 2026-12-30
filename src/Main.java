@@ -312,10 +312,61 @@ public class Main {
     */
 
         showWelcomeMessage();
-        showProductCount(productCount);
+       //  showProductCount(productCount);
 
         // Lab 3 - Çoklu ürün menüsü
 
+
+        boolean isRunning = true ;
+
+        while(isRunning){
+            showMenu();
+            int tercih = scan.nextInt();
+            scan.nextLine();
+
+            switch (tercih){
+                case 1:
+                    System.out.println("İşlem : Ürün eklem");
+                    productCount = addProduct(codes,names,prices,quantities,criticalStockLevel,productCount,scan);
+                    break;
+
+                case 2:
+                    listProducts(codes,names,prices,quantities,criticalStockLevel,productCount);
+                    break;
+
+                case 3:
+                    System.out.print("Aramak istediğiniz ürünün kodunu giriniz: ");
+                    String productCode = scan.nextLine();
+                    int index = findProductIndex(codes, productCode, productCount);
+                    if (index == -1) {
+                        System.out.println("Ürün bulunamadı.");
+                    } else {
+                        System.out.println("Ürün kodu: " + codes[index]);
+                        System.out.println("Ürün adı: " + names[index]);
+                        System.out.println("Fiyat: " + prices[index] + " TL");
+                        System.out.println("Stok miktarı: " + quantities[index]);
+                        System.out.println("Kritik stok seviyesi: " + criticalStockLevel[index]);
+                    }
+                    break;
+
+                case 4:
+                    stockIn(codes,productCount,scan,quantities);
+                    break;
+
+                case 5:
+                    stockOut(codes,scan,quantities,criticalStockLevel,productCount);
+                    break;
+                case 0:
+                    System.out.println("Çıkış Yapılıyor...");
+                    isRunning = false;
+                    break;
+
+                default:
+                    System.out.print("Geçersiz işlem. Lütfen Geçerli işlem giriniz." +
+                            "Örneğin 1 2 3 4 5 ");
+                    break;
+            }
+        }
 
     }
 }
